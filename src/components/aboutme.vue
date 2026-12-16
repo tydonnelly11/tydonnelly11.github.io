@@ -2,7 +2,7 @@
     <div class="container">
         <!-- <img src="tinylogo.png" alt="Profile Picture" class="profile-image"> -->
         <h1>Ty Donnelly</h1>
-        <p>Software Engineer 1 @ Local Government Solutions</p>
+        <p>Software Engineer I @ Local Government Solutions</p>
         <div class="contact-info">
 
             <a href="mailto:tydonnelly11@gmail.com">

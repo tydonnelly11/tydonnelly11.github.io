@@ -5,7 +5,11 @@
         <div class="card-front" >
 
 
-          <img :src="`${image}`">
+          <img v-if="image" :src="image">
+          <div v-else class="placeholder">
+            <h3>{{ title }}</h3>
+            <p v-if="date">{{ date }}</p>
+          </div>
         </div>
         <div class="card-back">
           <div class="content">
@@ -20,7 +24,7 @@
     </div>
     <div class="text">
       <span class="flip-hint" :style="{ opacity: isFlipped ? 0 : 1 }">Click to flip</span>
-      <a :href="github" target="_blank" @click.stop>
+      <a v-if="github" :href="github" target="_blank" @click.stop>
             <button class="button-project">
             <i class="fa-brands fa-square-github fa-2xl">
             </i>
@@ -37,6 +41,8 @@
     props: {
 
       image: String,
+      title: String,
+      date: String,
       list: Array,
       github: String
     },
@@ -100,6 +106,14 @@
     height: 100%;
     object-fit: contain;
   }
+
+  .placeholder{
+    text-align: center;
+    padding: var(--space-3);
+    color: var(--color-text);
+  }
+  .placeholder h3{ margin: 0 0 var(--space-1); font-size: 1.4rem; }
+  .placeholder p{ margin: 0; color: var(--color-text-muted); }
 
   .card-back {
     width: 100%;

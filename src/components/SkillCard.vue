@@ -1,6 +1,7 @@
 <template>
     <div class="skill-card">
-        <img :src="icon" :alt="label">
+        <img v-if="icon" :src="icon" :alt="label">
+        <div v-else class="badge">{{ label.slice(0, 3) }}</div>
         <p>{{ label }}</p>
     </div>
 </template>
@@ -9,7 +10,7 @@
 export default {
     name: 'SkillCard',
     props: {
-        icon: { type: String, required: true },
+        icon: { type: String, default: '' },
         label: { type: String, required: true },
     },
 }
@@ -28,6 +29,18 @@ export default {
 img{
     max-height: 64px;
     max-width: 64px;
+}
+
+.badge{
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    background-color: var(--accent-skills-soft, var(--color-surface-alt));
+    color: var(--color-text);
+    font-weight: 600;
 }
 
 p{
